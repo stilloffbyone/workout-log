@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Log barbell work sets on your phone. Sets stay on this device and sync to Workouts v2." />
+    <meta name="theme-color" content="#11140f" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Iron Log" />
+    <title>Iron Log</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script>
+      try {
+        var theme = localStorage.getItem('iron-log-theme');
+        if (theme === 'dark' || theme === 'light') document.documentElement.setAttribute('data-theme', theme);
+        var dark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#11140f' : '#efece3');
+      } catch (e) {}
+    </script>
+    <style>
+      html { background: #efece3; color: #1c1e16; }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) { background: #11140f; color: #f3f1e6; }
+      }
+      html[data-theme="dark"] { background: #11140f; color: #f3f1e6; }
+      html[data-theme="light"] { background: #efece3; color: #1c1e16; }
+    </style>
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header id="topbar" class="topbar"></header>
+      <main id="main" class="main"><p class="boot">Loading your log…</p></main>
+      <nav id="tabbar" class="tabbar" aria-label="Main"></nav>
+      <div id="backdrop" class="backdrop" data-action="close-sheet"></div>
+      <section id="sheet" class="sheet" role="dialog" aria-modal="true" aria-hidden="true"></section>
+      <div id="toast" class="toast" role="status"></div>
+    </div>
+    <noscript>Iron Log needs JavaScript. Workouts you already saved stay on this phone.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

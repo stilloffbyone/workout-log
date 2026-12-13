@@ -1,0 +1,27 @@
+{
+  "name": "workout-log",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 4178",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4178",
+    "serve": "node scripts/serve-subpath.mjs",
+    "test": "vitest run",
+    "test:e2e": "npm run build && playwright test",
+    "icons": "python3 scripts/generate-icons.py"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.2.8",
+    "@fontsource-variable/outfit": "^5.2.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^22.19.0",
+    "fake-indexeddb": "^6.2.5",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.2.4"
+  }
+}
