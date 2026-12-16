@@ -56,7 +56,16 @@ test('logs a set in one tap, edits it, keeps Finish & Sync inline, and survives 
   await bootSynced(page);
   await expect(page.getByRole('heading', { name: 'Squat', exact: true })).toBeVisible();
   await expect(page.getByText('70×5')).toBeVisible();
+  await expect(page.getByText('12.5 / side')).toBeVisible();
   await expect(page.getByText('Light · 80%')).toBeVisible();
+  const warmType = await page.locator('[data-exercise="Squat"] .warm-load').first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  const plateType = await page.locator('[data-exercise="Squat"] .warm-plates').nth(1).evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  expect(warmType).toBeGreaterThanOrEqual(22);
+  expect(plateType).toBeGreaterThanOrEqual(18);
+  const overflow = await page.locator('.warm-step').evaluateAll((rows) =>
+    rows.filter((row) => row.scrollWidth > row.clientWidth + 1).map((row) => row.textContent),
+  );
+  expect(overflow).toEqual([]);
 
   const finish = page.getByTestId('finish-sync');
   const order = await page.evaluate(() => {

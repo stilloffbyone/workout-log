@@ -86,16 +86,16 @@ function liftCard(
 ): string {
   const warm = planWarmup(row.exercise, row.targetWeight, input.warmups, input.barWeight, input.rounding);
   const open = input.warmOpen[row.exercise] ?? index === 0;
-  const warmBody =
-    warm.note === 'none'
-      ? `<div class="warm-note">No warm-up for this lift. Not logged.</div>`
-      : `${warm.steps.length ? `<div class="warm-list">${warm.steps.map((step) => `<span class="chip">${esc(step.chip)}<i>${esc(step.label)}</i></span>`).join('')}</div>` : ''}<div class="warm-note">${esc(warm.note)}</div>`;
+  const warmBody = warm.steps.length
+    ? `<ol class="warm-steps">${warm.steps
+        .map(
+          (step) =>
+            `<li class="warm-step"><span class="warm-load">${esc(step.chip)}</span><span class="warm-plates">${esc(plateText(step.label))}</span></li>`,
+        )
+        .join('')}</ol><p class="warm-note">${esc(warm.note)}</p>`
+    : `<p class="warm-note${warm.note === 'none' ? '' : ' is-instruction'}">${esc(warm.note === 'none' ? 'No warm-up for this lift. Not logged.' : warm.note)}</p>`;
   const summary =
-    warm.note === 'none'
-      ? 'Warm-up · none · display only'
-      : warm.steps.length
-        ? `Warm-up · ${warm.steps.length} steps · display only`
-        : 'Warm-up · display only';
+    warm.note === 'none' ? 'No warm-up' : warm.steps.length ? `Warm-up · ${warm.steps.length} steps` : 'Warm-up';
   const sets = Array.from({ length: row.sets }, (_, setIndex) => setRow(input.drafts, sessionId, date, template, row, setIndex + 1)).join('');
   const target = `${liftWeightLabel(row.exercise, row.targetWeight)}<small> · ${row.sets}×${esc(formatReps(row.reps))}</small>`;
   return `<article class="lift" data-testid="lift-card" data-exercise="${esc(row.exercise)}">
@@ -129,6 +129,11 @@ function setRow(drafts: readonly Draft[], sessionId: string, date: string, templ
     </button>
     <button class="set-edit" data-action="edit-set" data-id="${esc(id)}" data-session="${esc(sessionId)}" data-date="${esc(date)}" data-template="${esc(template)}" data-exercise="${esc(row.exercise)}" data-set="${setNumber}" aria-label="Adjust ${esc(row.exercise)} set ${setNumber}">±</button>
   </li>`;
+}
+
+function plateText(label: string): string {
+  if (label === 'bar') return 'bar';
+  return label.endsWith('/s') ? `${label.slice(0, -2)} / side` : label;
 }
 
 function isAdjusted(
