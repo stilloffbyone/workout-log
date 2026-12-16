@@ -22,7 +22,10 @@ describe('today screen', () => {
     expect(finish).toBeGreaterThan(lastLift);
     expect(html).toContain('class="inline-action"');
     expect(html).not.toContain('sticky');
+    expect(html).toContain('class="warm-load"');
     expect(html).toContain('70×5');
+    expect(html).toContain('12.5 / side');
+    expect(html).toContain('73.75 / side');
     expect(html).toContain('Light · 80%');
     expect(html).toContain('Mon, Dec 14');
   });
